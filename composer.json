@@ -1,9 +1,18 @@
 {
 	"name": "automattic/jetpack-boost-score-api",
 	"description": "A package to get the Jetpack Boost score of a site",
-	"type": "library",
 	"license": "GPL-2.0-or-later",
-	"require": {},
+	"type": "library",
+	"minimum-stability": "dev",
+	"prefer-stable": true,
+	"extra": {
+		"changelogger": {
+			"link-template": "https://github.com/Automattic/jetpack-boost-score-api/compare/v${old}...v${new}"
+		},
+		"mirror-repo": "Automattic/jetpack-boost-score-api",
+		"npmjs-autopublish": true,
+		"textdomain": "boost-score-api"
+	},
 	"scripts": {
 		"build-development": [
 			"pnpm run build"
@@ -11,21 +20,11 @@
 		"build-production": [
 			"NODE_ENV=production pnpm run build"
 		],
+		"test-js": "pnpm run test",
+		"test-js-coverage": "pnpm run test-coverage",
 		"watch": [
 			"Composer\\Config::disableProcessTimeout",
 			"pnpm run watch"
-		],
-		"test-js": "pnpm run test",
-		"test-js-coverage": "pnpm run test-coverage"
-	},
-	"minimum-stability": "dev",
-	"prefer-stable": true,
-	"extra": {
-		"npmjs-autopublish": true,
-		"mirror-repo": "Automattic/jetpack-boost-score-api",
-		"textdomain": "boost-score-api",
-		"changelogger": {
-			"link-template": "https://github.com/Automattic/jetpack-boost-score-api/compare/v${old}...v${new}"
-		}
+		]
 	}
 }
